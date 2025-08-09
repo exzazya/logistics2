@@ -27,7 +27,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           port: ${{ secrets.FTP_PORT }}
-          local-dir: ./   # Laravel root folder
+          local-dir: ./       # note trailing slash
           server-dir: /home/logistics2.jetlougetravels-ph.com/laravel_app/
           exclude: public/**
 
@@ -38,5 +38,5 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           port: ${{ secrets.FTP_PORT }}
-          local-dir: ./public
+          local-dir: ./public/   # note trailing slash
           server-dir: /home/logistics2.jetlougetravels-ph.com/public_html/
