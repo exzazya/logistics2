@@ -20,12 +20,23 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-dev --optimize-autoloader
 
-      - name: Upload via FTP
+      - name: Upload Laravel app files (excluding public)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           port: ${{ secrets.FTP_PORT }}
-          local-dir: ./  # Upload everything from the root of your repo
-          server-dir: ${{ secrets.FTP_REMOTE_DIR }}
+          local-dir: ./   # Laravel root folder
+          server-dir: /home/logistics2.jetlougetravels-ph.com/laravel_app/
+          exclude: public/**
+
+      - name: Upload public folder contents
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT }}
+          local-dir: ./public
+          server-dir: /home/logistics2.jetlougetravels-ph.com/public_html/
